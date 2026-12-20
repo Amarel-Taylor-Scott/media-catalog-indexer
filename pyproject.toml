@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-catalog-indexer"
+version = "0.1.0"
+description = "Zero-download metadata cataloger, duplicate-digest detector, and readiness classifier for cloud and local asset trees."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Taylor Amarel" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Archiving",
+]
+
+[project.scripts]
+media-catalog-indexer = "media_catalog_indexer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+media_catalog_indexer = ["data/*.json"]

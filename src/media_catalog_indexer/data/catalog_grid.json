@@ -1,0 +1,27 @@
+{
+  "schema_id": "universal.asset_catalog_grid.v1",
+  "generation": 1,
+  "active_cell_id": "zero_download_v1",
+  "parameters": {
+    "video_extensions": {
+      "type": "choice",
+      "values": [[".mp4", ".mov", ".mkv", ".webm", ".m4v"]],
+      "active": [".mp4", ".mov", ".mkv", ".webm", ".m4v"]
+    },
+    "audio_extensions": {
+      "type": "choice",
+      "values": [[".mp3", ".wav", ".flac", ".m4a", ".ogg"]],
+      "active": [".mp3", ".wav", ".flac", ".m4a", ".ogg"]
+    },
+    "image_extensions": {
+      "type": "choice",
+      "values": [[".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"]],
+      "active": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"]
+    },
+    "min_reusable_bytes": { "type": "integer_range", "low": 0, "active": 1024, "high": 1048576 },
+    "large_asset_threshold_bytes": { "type": "integer_range", "low": 1048576, "active": 52428800, "high": 1073741824 },
+    "duplicate_key_prefix_chars": { "type": "integer_range", "low": 8, "active": 16, "high": 64 },
+    "json_indent_spaces": { "type": "integer_range", "low": 0, "active": 2, "high": 8 },
+    "command_timeout_seconds": { "type": "integer_range", "low": 5, "active": 90, "high": 600 }
+  }
+}
