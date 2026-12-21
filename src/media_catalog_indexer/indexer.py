@@ -27,6 +27,8 @@ def classify_extension(name: str, grid: Dict[str, Any]) -> str:
         return "audio"
     if ext in set(_axis(grid, "image_extensions")):
         return "image"
+    if "spatial_extensions" in grid.get("parameters", {}) and ext in set(_axis(grid, "spatial_extensions")):
+        return "spatial"
     return "other"
 
 

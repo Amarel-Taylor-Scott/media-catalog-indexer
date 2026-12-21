@@ -1,7 +1,7 @@
 {
   "schema_id": "universal.asset_catalog_grid.v1",
-  "generation": 1,
-  "active_cell_id": "zero_download_v1",
+  "generation": 2,
+  "active_cell_id": "zero_download_v2",
   "parameters": {
     "video_extensions": {
       "type": "choice",
@@ -15,12 +15,40 @@
     },
     "image_extensions": {
       "type": "choice",
-      "values": [[".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"]],
-      "active": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"]
+      "values": [[".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ktx2", ".exr", ".hdr"]],
+      "active": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ktx2", ".exr", ".hdr"]
+    },
+    "spatial_extensions": {
+      "type": "choice",
+      "values": [[".glb", ".gltf", ".obj", ".fbx", ".usd", ".usda", ".usdc", ".blend", ".tscn", ".tres"]],
+      "active": [".glb", ".gltf", ".obj", ".fbx", ".usd", ".usda", ".usdc", ".blend", ".tscn", ".tres"]
+    },
+    "openassetio_entity_scheme": {
+      "type": "choice",
+      "values": ["openassetio-mediacatalog"],
+      "active": "openassetio-mediacatalog"
+    },
+    "openassetio_trait_set_by_kind": {
+      "type": "choice",
+      "values": [
+        {
+          "video": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:clip", "openassetio-mediacreation:timeDomain"],
+          "audio": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:audio"],
+          "image": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:twoDimensional"],
+          "spatial": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:threeDimensionalGeometry"]
+        }
+      ],
+      "active": {
+        "video": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:clip", "openassetio-mediacreation:timeDomain"],
+        "audio": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:audio"],
+        "image": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:twoDimensional"],
+        "spatial": ["openassetio-mediacreation:locatableContent", "openassetio-mediacreation:threeDimensionalGeometry"]
+      }
     },
     "min_reusable_bytes": { "type": "integer_range", "low": 0, "active": 1024, "high": 1048576 },
     "large_asset_threshold_bytes": { "type": "integer_range", "low": 1048576, "active": 52428800, "high": 1073741824 },
     "duplicate_key_prefix_chars": { "type": "integer_range", "low": 8, "active": 16, "high": 64 },
+    "max_export_entries": { "type": "integer_range", "low": 1, "active": 500000, "high": 5000000 },
     "json_indent_spaces": { "type": "integer_range", "low": 0, "active": 2, "high": 8 },
     "command_timeout_seconds": { "type": "integer_range", "low": 5, "active": 90, "high": 600 }
   }
