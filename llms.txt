@@ -1,0 +1,54 @@
+# media-catalog-indexer
+
+> Zero-download metadata cataloger, duplicate-digest detector, and readiness classifier for cloud and local asset trees.
+
+## Summary
+
+- Repository: `Amarel-Taylor-Scott/media-catalog-indexer` (version `0.2.0`)
+- Dependencies: Pure Python stdlib (zero third-party runtime dependencies).
+- Licence: MIT License (`LICENSE`)
+
+## Install and Test
+
+```bash
+git clone https://github.com/Amarel-Taylor-Scott/media-catalog-indexer.git
+cd media-catalog-indexer
+pip install -e .
+PYTHONPATH=src:. python3 -m pytest -q
+```
+
+## CLI Entrypoints
+
+- `media-catalog-indexer` -> `media_catalog_indexer.cli:main` (or `PYTHONPATH=src python3 -m media_catalog_indexer.cli --help`)
+
+## Key Files
+
+- [README.md](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/README.md): Project overview, usage examples, and architecture
+- [SKILL.md](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/SKILL.md): Agent skill instructions and guardrails
+- [ATTRIBUTION_AND_PRIOR_ART.md](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality and prior-art credits
+- [pyproject.toml](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/pyproject.toml): Package metadata, dependencies, and entrypoints
+- [LICENSE](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/LICENSE): MIT License text
+
+## Module Map
+
+- [src/media_catalog_indexer/__init__.py](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/src/media_catalog_indexer/__init__.py): Zero-download asset metadata indexer, duplicate classifier, OpenAssetIO resolver, and TagStudio sidecar exporter.
+- [src/media_catalog_indexer/cli.py](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/src/media_catalog_indexer/cli.py): CLI entrypoint for zero-download asset metadata cataloging, OpenAssetIO manifests, and TagStudio sidecars.
+- [src/media_catalog_indexer/exporters.py](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/src/media_catalog_indexer/exporters.py): OpenAssetIO resolver manifest, non-destructive TagStudio sidecars, and DuckDB-ready JSONL exporter.
+- [src/media_catalog_indexer/indexer.py](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/src/media_catalog_indexer/indexer.py): Grid-governed zero-download asset cataloging and duplicate detection.
+
+## Configuration Grids and Data
+
+- [src/media_catalog_indexer/data/catalog_grid.json](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/src/media_catalog_indexer/data/catalog_grid.json): Declarative settings grid / schema
+
+## Tests
+
+- [tests/test_indexer.py](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/tests/test_indexer.py): Python module test_indexer.py.
+
+## Machine Graph Index
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/graph/items.jsonl): Structured repository index (10 items, one JSON object per line)
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/graph/connections.jsonl): Typed belongs_to and related_to graph edges
+
+## Licence
+
+MIT License. See [LICENSE](https://github.com/Amarel-Taylor-Scott/media-catalog-indexer/blob/main/LICENSE).
